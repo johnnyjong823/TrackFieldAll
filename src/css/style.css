@@ -1,0 +1,1022 @@
+/* ============================================
+   田徑全能看板 — style.css
+   運動賽事活力風：深色主調 + 亮色強調
+   ============================================ */
+
+/* ------------------------------------------
+   1. CSS Variables & Reset
+   ------------------------------------------ */
+:root {
+  /* 背景色 */
+  --bg-primary: #0f1923;
+  --bg-secondary: #1a2a3a;
+  --bg-card: #1e3045;
+  --bg-card-hover: #243b53;
+
+  /* 強調色 */
+  --accent-orange: #FF6B35;
+  --accent-blue: #00A8E8;
+  --accent-green: #2ECB71;
+  --accent-red: #E63946;
+  --accent-yellow: #F9C74F;
+
+  /* 獎牌色 */
+  --gold: #FFD700;
+  --silver: #C0C0C0;
+  --bronze: #CD7F32;
+
+  /* 文字色 */
+  --text-primary: #ECEFF4;
+  --text-secondary: #8899AA;
+  --text-muted: #5A6B7C;
+
+  /* 邊框 */
+  --border-color: #2a3f55;
+
+  /* 漸層 */
+  --gradient-start: #FF6B35;
+  --gradient-end: #FF8C42;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  padding-top: 60px;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--accent-orange);
+  color: #fff;
+}
+
+/* ------------------------------------------
+   2. Navbar
+   ------------------------------------------ */
+#main-navbar {
+  background: rgba(15, 25, 35, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+#main-navbar .navbar-brand {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+#main-navbar .navbar-brand i {
+  color: var(--accent-orange);
+}
+
+#main-navbar .nav-link {
+  color: var(--text-secondary);
+  position: relative;
+  padding-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+#main-navbar .nav-link:hover {
+  color: var(--text-primary);
+}
+
+#main-navbar .nav-link.active {
+  color: var(--accent-orange);
+}
+
+#main-navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 3px;
+  background: var(--accent-orange);
+  border-radius: 2px;
+}
+
+.time-display {
+  font-family: 'Courier New', Courier, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#btn-fullscreen {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+#btn-fullscreen:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+/* ------------------------------------------
+   3. 跑馬燈 Ticker
+   ------------------------------------------ */
+.ticker-bar {
+  background: linear-gradient(90deg, #8B1A1A, var(--accent-orange));
+  padding: 8px 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 1020;
+}
+
+.ticker-label {
+  white-space: nowrap;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.ticker-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.ticker-content {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker-scroll 25s linear infinite;
+}
+
+.ticker-item {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ------------------------------------------
+   4. KPI 摘要卡片
+   ------------------------------------------ */
+.kpi-card {
+  background: var(--bg-card);
+  border: none;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-orange);
+  transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  background: var(--bg-card-hover);
+}
+
+.kpi-card .card-body {
+  padding: 1.25rem;
+}
+
+.kpi-card .card-subtitle {
+  color: var(--text-secondary) !important;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpi-card .card-title {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.kpi-icon {
+  opacity: 0.7;
+}
+
+/* 各 KPI 左邊框色 */
+.kpi-card[data-kpi="progress"] {
+  border-left-color: var(--accent-orange);
+}
+
+.kpi-card[data-kpi="athletes"] {
+  border-left-color: var(--accent-blue);
+}
+
+.kpi-card[data-kpi="leader"] {
+  border-left-color: var(--accent-green);
+}
+
+.kpi-card[data-kpi="current-event"] {
+  border-left-color: var(--accent-yellow);
+}
+
+/* BEM alias classes */
+.kpi-card--progress { border-left-color: var(--accent-orange); }
+.kpi-card--athletes { border-left-color: var(--accent-blue); }
+.kpi-card--leader   { border-left-color: var(--accent-green); }
+.kpi-card--event    { border-left-color: var(--accent-yellow); }
+
+/* 進度條自訂 */
+.kpi-card .progress {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.kpi-card .progress-bar {
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ------------------------------------------
+   5. Tab 導航（主內容區）
+   ------------------------------------------ */
+.main-content {
+  padding-bottom: 64px; /* 空間留給趣味統計列 */
+}
+
+.tab-pane {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+/* ------------------------------------------
+   6. Card 暗色覆寫 (共用)
+   ------------------------------------------ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+
+.card-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.card-body {
+  color: var(--text-primary);
+}
+
+/* ------------------------------------------
+   7. 排行表格（獎牌榜）
+   ------------------------------------------ */
+.table {
+  color: var(--text-primary);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-hover-bg: rgba(255, 107, 53, 0.08);
+  --bs-table-hover-color: var(--text-primary);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-striped-color: var(--text-primary);
+}
+
+.table thead.table-dark,
+.table thead.table-light {
+  --bs-table-bg: var(--bg-secondary);
+  --bs-table-color: var(--text-primary);
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--accent-orange);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.table td,
+.table th {
+  border-color: var(--border-color);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 107, 53, 0.08);
+}
+
+/* 排名徽章 */
+.rank-badge {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* 前三名排名顏色 */
+.rank-badge.bg-warning {
+  background: var(--gold) !important;
+  color: #1a1a2e !important;
+}
+
+/* 獎牌文字色 */
+.text-gold   { color: var(--gold); }
+.text-silver { color: var(--silver); }
+.text-bronze { color: var(--bronze); }
+
+/* ------------------------------------------
+   8. 紀錄突破預警
+   ------------------------------------------ */
+.record-alert-item {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.3s ease;
+}
+
+.record-alert-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.record-alert-item .progress {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  height: 6px;
+}
+
+/* 紀錄突破等級 */
+.record-danger .progress-bar {
+  background: var(--accent-red);
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.record-warning .progress-bar {
+  background: var(--accent-yellow);
+}
+
+.record-safe .progress-bar {
+  background: var(--text-muted);
+}
+
+/* ------------------------------------------
+   9. 圖表容器
+   ------------------------------------------ */
+.chart-container {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+}
+
+.chart-container canvas {
+  max-width: 100%;
+}
+
+/* ------------------------------------------
+   10. 選手列表
+   ------------------------------------------ */
+.athlete-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.athlete-card:hover {
+  background: var(--bg-card-hover);
+}
+
+.athlete-card.active {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 1px var(--accent-orange);
+  background: var(--bg-card-hover);
+}
+
+.athlete-card .card-body {
+  padding: 0.5rem 0.75rem;
+}
+
+.athlete-card strong {
+  color: var(--text-primary);
+}
+
+.athlete-card .fw-bold {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+}
+
+/* 排名變化 */
+.rank-up {
+  color: var(--accent-green);
+}
+
+.rank-down {
+  color: var(--accent-red);
+}
+
+.rank-same {
+  color: var(--text-muted);
+}
+
+/* 滾動條自訂 */
+#athlete-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#athlete-list::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+#athlete-list::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+#athlete-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ------------------------------------------
+   11. 選手詳情面板
+   ------------------------------------------ */
+.athlete-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--border-color);
+}
+
+.athlete-avatar i {
+  color: var(--text-muted);
+}
+
+#athlete-detail .badge.bg-info {
+  background: var(--accent-blue) !important;
+}
+
+#athlete-detail h4 {
+  color: var(--text-primary);
+}
+
+/* ------------------------------------------
+   12. 比較面板 (Modal)
+   ------------------------------------------ */
+.modal-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.modal-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.modal-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#compare-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-color);
+}
+
+#compare-table thead.table-dark {
+  --bs-table-bg: var(--bg-secondary);
+  --bs-table-color: var(--text-primary);
+}
+
+/* 最高分醒目 */
+.compare-best {
+  color: var(--accent-orange);
+  font-weight: 700;
+}
+
+/* ------------------------------------------
+   13. 賽程表 Timeline
+   ------------------------------------------ */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -33px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-primary);
+  z-index: 1;
+}
+
+.timeline-item[data-status="completed"] .timeline-marker {
+  background: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(46, 203, 113, 0.25);
+}
+
+.timeline-item[data-status="in-progress"] .timeline-marker {
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.25);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-item[data-status="upcoming"] .timeline-marker {
+  background: var(--text-muted);
+}
+
+.timeline-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  background: var(--bg-card-hover);
+}
+
+.timeline-content h6 {
+  color: var(--text-primary);
+}
+
+/* ------------------------------------------
+   14. 趣味統計底部列
+   ------------------------------------------ */
+.fun-facts-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26, 42, 58, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-color);
+  padding: 10px 0;
+  height: 48px;
+  z-index: 1030;
+  overflow: hidden;
+}
+
+.fun-facts-content {
+  position: relative;
+  overflow: hidden;
+  height: 24px;
+}
+
+.fun-fact-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: opacity 0.6s ease;
+}
+
+.fun-fact-item.active {
+  opacity: 1;
+}
+
+/* ------------------------------------------
+   15. 回到頂部按鈕
+   ------------------------------------------ */
+.btn-back-to-top {
+  position: fixed;
+  bottom: 64px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  z-index: 1040;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
+}
+
+.btn-back-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+  display: flex !important;
+}
+
+.btn-back-to-top:hover {
+  background: var(--gradient-end);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.5);
+}
+
+/* ------------------------------------------
+   16. 動畫 @keyframes
+   ------------------------------------------ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes rank-flash {
+  0%, 100% {
+    background: transparent;
+  }
+  50% {
+    background: rgba(255, 107, 53, 0.15);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 4px rgba(230, 57, 70, 0.4);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 12px rgba(230, 57, 70, 0.7);
+  }
+}
+
+/* Shimmer placeholder */
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--bg-card) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Rank flash */
+.rank-changed {
+  animation: rank-flash 1s ease-in-out 3;
+}
+
+/* ------------------------------------------
+   17. 表單元素暗色覆寫
+   ------------------------------------------ */
+.form-select,
+.form-control {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.form-select:focus,
+.form-control:focus {
+  background-color: var(--bg-card);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 168, 232, 0.2);
+}
+
+.form-label {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.input-group-text {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------
+   18. Bootstrap 暗色覆寫（雜項）
+   ------------------------------------------ */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.badge.bg-secondary {
+  background: var(--text-muted) !important;
+}
+
+.badge.bg-primary {
+  background: var(--accent-blue) !important;
+}
+
+.badge.bg-success {
+  background: var(--accent-green) !important;
+}
+
+.badge.bg-danger {
+  background: var(--accent-red) !important;
+}
+
+.badge.bg-warning {
+  background: var(--accent-yellow) !important;
+  color: #1a1a2e !important;
+}
+
+.badge.bg-info {
+  background: var(--accent-blue) !important;
+}
+
+.text-primary {
+  color: var(--accent-orange) !important;
+}
+
+.text-success {
+  color: var(--accent-green) !important;
+}
+
+.text-danger {
+  color: var(--accent-red) !important;
+}
+
+.text-warning {
+  color: var(--accent-yellow) !important;
+}
+
+.text-info {
+  color: var(--accent-blue) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.bg-light {
+  background-color: var(--bg-secondary) !important;
+}
+
+.btn-outline-primary {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.btn-outline-primary:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+.btn-outline-danger {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.btn-outline-danger:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+/* 進度條 (共用) */
+.progress {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.progress-bar.bg-primary {
+  background: var(--accent-orange) !important;
+}
+
+.progress-bar.bg-danger {
+  background: var(--accent-red) !important;
+}
+
+.progress-bar.bg-warning {
+  background: var(--accent-yellow) !important;
+}
+
+/* ------------------------------------------
+   19. 工具類別
+   ------------------------------------------ */
+.bg-accent {
+  background: var(--accent-orange);
+}
+
+.number-display {
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------
+   20. 響應式設計 (Desktop First)
+   ------------------------------------------ */
+
+/* 中型電腦 ≤ 1439px */
+@media (max-width: 1439px) {
+  .kpi-card .card-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* 平板橫向 ≤ 1023px */
+@media (max-width: 1023px) {
+  .kpi-card .card-title {
+    font-size: 1.2rem;
+  }
+
+  .chart-container {
+    padding: 12px;
+  }
+
+  .timeline {
+    padding-left: 32px;
+  }
+
+  .timeline-marker {
+    left: -25px;
+  }
+}
+
+/* 平板直向 / 手機 ≤ 767px */
+@media (max-width: 767px) {
+  body {
+    padding-top: 56px;
+  }
+
+  #main-navbar .navbar-brand span {
+    font-size: 0.85rem;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* KPI 卡片 2x2 → 已靠 col-md-6 處理 */
+
+  /* 獎牌表格隱藏部分欄位 */
+  #medal-table .hide-mobile {
+    display: none;
+  }
+
+  /* 選手列表和詳情堆疊 */
+  #athlete-list {
+    max-height: 400px !important;
+  }
+
+  .athlete-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .chart-container {
+    max-height: 220px !important;
+  }
+
+  .timeline {
+    padding-left: 28px;
+  }
+
+  .timeline-marker {
+    left: -21px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .fun-facts-bar {
+    font-size: 0.8rem;
+    height: 40px;
+    padding: 8px 0;
+  }
+
+  .fun-fact-item {
+    font-size: 0.8rem;
+  }
+
+  .btn-back-to-top {
+    bottom: 52px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* 手機 ≤ 575px */
+@media (max-width: 575px) {
+  .kpi-card .card-title {
+    font-size: 1.1rem;
+  }
+
+  .kpi-card .card-body {
+    padding: 1rem;
+  }
+
+  .kpi-icon i {
+    font-size: 1.4rem !important;
+  }
+
+  .ticker-item {
+    font-size: 0.8rem;
+  }
+
+  .card-header h5 {
+    font-size: 1rem;
+  }
+
+  .table {
+    font-size: 0.82rem;
+  }
+
+  #main-navbar .navbar-brand span {
+    max-width: 160px;
+    font-size: 0.78rem;
+  }
+
+  .fun-facts-bar strong {
+    font-size: 0.75rem;
+  }
+
+  /* 比較 Modal 手機堆疊 */
+  #compare-table th,
+  #compare-table td {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+  }
+}

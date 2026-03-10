@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 全國田徑錦標賽 — 全能看板</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <!-- 自有 CSS -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================== -->
+  <!-- 1. 頂部導航列 Navbar           -->
+  <!-- ============================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="main-navbar">
+      <div class="container-fluid">
+        <!-- 左：LOGO + 標題 -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <i class="fas fa-running me-2 fa-lg"></i>
+          <span>2026 全國田徑錦標賽 — 全能看板</span>
+        </a>
+
+        <!-- 手機版漢堡選單 -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar-nav" aria-controls="navbar-nav"
+                aria-expanded="false" aria-label="切換導航">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 中：導航頁籤 -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbar-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" data-tab-target="dashboard-tab">
+                <i class="fas fa-tachometer-alt me-1"></i>戰情看板
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-tab-target="athlete-tab">
+                <i class="fas fa-user-friends me-1"></i>選手分析
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-tab-target="schedule-tab">
+                <i class="fas fa-calendar-alt me-1"></i>賽程表
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 右：時間 + 全螢幕 -->
+        <div class="d-flex align-items-center text-white">
+          <span id="current-time" class="me-3">
+            <i class="fas fa-clock me-1"></i>
+            <span class="time-display">--:--:--</span>
+          </span>
+          <button class="btn btn-outline-light btn-sm" id="btn-fullscreen"
+                  title="全螢幕切換" aria-label="全螢幕切換">
+            <i class="fas fa-expand"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================== -->
+  <!-- 2. 跑馬燈通知列 Ticker          -->
+  <!-- ============================== -->
+  <div id="ticker-bar" class="ticker-bar" role="marquee" aria-live="polite">
+    <div class="container-fluid d-flex align-items-center">
+      <span class="badge bg-danger me-3 ticker-label">
+        <i class="fas fa-bolt me-1"></i>即時
+      </span>
+      <div class="ticker-wrapper overflow-hidden flex-grow-1">
+        <div class="ticker-content" id="ticker-content">
+          <span class="ticker-item">🏅 林柏宏 100 公尺跑出 10.62 秒，暫居全場第一！</span>
+          <span class="ticker-item">📢 男子十項全能跳高項目即將開始</span>
+          <span class="ticker-item">🔥 王志偉鉛球 15.80 公尺，逼近大會紀錄！</span>
+          <span class="ticker-item">⏰ 下一項比賽：400 公尺，預計 15:30 開始</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== -->
+  <!-- 主要內容區                      -->
+  <!-- ============================== -->
+  <main class="main-content">
+
+    <!-- ============================== -->
+    <!-- 3. KPI 摘要卡片區              -->
+    <!-- ============================== -->
+    <section id="kpi-summary" class="py-3" aria-label="賽事摘要">
+      <div class="container-fluid">
+        <div class="row g-3">
+
+          <!-- 卡片1：比賽進度 -->
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 kpi-card" data-kpi="progress">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">比賽進度</h6>
+                    <h3 class="card-title mb-0">
+                      <span id="kpi-completed">4</span> / <span id="kpi-total">10</span> 項
+                    </h3>
+                  </div>
+                  <div class="kpi-icon">
+                    <i class="fas fa-flag-checkered fa-2x text-primary"></i>
+                  </div>
+                </div>
+                <div class="progress mt-3" style="height: 8px;" role="progressbar"
+                     aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="比賽進度">
+                  <div class="progress-bar bg-primary" id="kpi-progress-bar" style="width: 40%"></div>
+                </div>
+                <small class="text-muted mt-1 d-block">已完成 40%</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片2：參賽人數 -->
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 kpi-card" data-kpi="athletes">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">參賽人數</h6>
+                    <h3 class="card-title mb-0" id="kpi-athlete-count">56 人</h3>
+                  </div>
+                  <div class="kpi-icon">
+                    <i class="fas fa-users fa-2x text-success"></i>
+                  </div>
+                </div>
+                <small class="text-muted mt-2 d-block">
+                  <i class="fas fa-mars text-primary me-1"></i>男子 <span id="kpi-male-count">36</span> 人
+                  <span class="mx-1">|</span>
+                  <i class="fas fa-venus text-danger me-1"></i>女子 <span id="kpi-female-count">20</span> 人
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片3：目前領先 -->
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 kpi-card" data-kpi="leader">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">目前領先</h6>
+                    <h3 class="card-title mb-0" id="kpi-leader-name">林柏宏</h3>
+                  </div>
+                  <div class="kpi-icon">
+                    <i class="fas fa-trophy fa-2x text-warning"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="badge bg-warning text-dark" id="kpi-leader-score">3,217 分</span>
+                </div>
+                <small class="text-muted mt-1 d-block">
+                  領先第 2 名 <span id="kpi-lead-gap">112</span> 分
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片4：目前項目 -->
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 kpi-card" data-kpi="current-event">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">目前項目</h6>
+                    <h3 class="card-title mb-0" id="kpi-current-event">跳高</h3>
+                  </div>
+                  <div class="kpi-icon">
+                    <i class="fas fa-stopwatch fa-2x text-info"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <span class="badge bg-success" id="kpi-event-status">
+                    <i class="fas fa-circle fa-beat-fade me-1"></i>進行中
+                  </span>
+                </div>
+                <small class="text-muted mt-1 d-block">
+                  開始時間：<span id="kpi-event-start-time">14:00</span>
+                </small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 4. 主要 Tab 內容區              -->
+    <!-- ============================== -->
+    <section id="main-tabs" class="pb-5">
+      <div class="container-fluid">
+
+        <!-- Tab 內容 -->
+        <div class="tab-content" id="main-tab-content">
+
+          <!-- ======================================== -->
+          <!-- Tab 1: 戰情看板                           -->
+          <!-- ======================================== -->
+          <div class="tab-pane fade show active" id="dashboard-tab" role="tabpanel">
+
+            <!-- 第一行：獎牌榜 + 紀錄突破預警 -->
+            <div class="row g-3 mb-3">
+
+              <!-- 左欄：獎牌榜 -->
+              <div class="col-lg-8">
+                <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                      <i class="fas fa-medal me-2 text-warning"></i>獎牌榜
+                    </h5>
+                    <span class="badge bg-secondary" id="medal-update-time">最後更新：—</span>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table table-hover table-striped mb-0" id="medal-table">
+                        <thead class="table-dark">
+                          <tr>
+                            <th scope="col" class="text-center" style="width: 60px;">排名</th>
+                            <th scope="col">縣市</th>
+                            <th scope="col" class="text-center">🥇 金牌</th>
+                            <th scope="col" class="text-center">🥈 銀牌</th>
+                            <th scope="col" class="text-center">🥉 銅牌</th>
+                            <th scope="col" class="text-center">總計</th>
+                          </tr>
+                        </thead>
+                        <tbody id="medal-table-body">
+                          <tr>
+                            <td class="text-center"><span class="badge bg-warning text-dark">1</span></td>
+                            <td>臺北市</td>
+                            <td class="text-center">2</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center fw-bold">4</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">2</span></td>
+                            <td>新北市</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">2</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center fw-bold">3</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">3</span></td>
+                            <td>臺中市</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center fw-bold">3</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">4</span></td>
+                            <td>桃園市</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">2</td>
+                            <td class="text-center fw-bold">3</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">5</span></td>
+                            <td>高雄市</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center fw-bold">3</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">6</span></td>
+                            <td>臺南市</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">2</td>
+                            <td class="text-center fw-bold">3</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">7</span></td>
+                            <td>新竹市</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center fw-bold">1</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">8</span></td>
+                            <td>彰化縣</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center fw-bold">1</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">9</span></td>
+                            <td>屏東縣</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center fw-bold">0</td>
+                          </tr>
+                          <tr>
+                            <td class="text-center"><span class="badge bg-secondary">10</span></td>
+                            <td>宜蘭縣</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center">0</td>
+                            <td class="text-center fw-bold">0</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右欄：紀錄突破預警 -->
+              <div class="col-lg-4">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <h5 class="mb-0">
+                      <i class="fas fa-exclamation-triangle me-2 text-danger"></i>紀錄突破預警
+                    </h5>
+                  </div>
+                  <div class="card-body" id="record-alert-list">
+
+                    <!-- 項目1：高機率 -->
+                    <div class="record-alert-item mb-3" data-event="shot-put">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>鉛球</strong>
+                        <span class="badge bg-danger">76%</span>
+                      </div>
+                      <div class="progress mb-1" style="height: 6px;">
+                        <div class="progress-bar bg-danger" style="width: 76%"
+                             role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <small class="text-muted">目前最佳：15.80m（王志偉）</small>
+                        <small class="text-muted">大會紀錄：15.95m</small>
+                      </div>
+                      <small class="text-danger">差距：-0.15m</small>
+                    </div>
+
+                    <!-- 項目2：中機率 -->
+                    <div class="record-alert-item mb-3" data-event="100m">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>100 公尺</strong>
+                        <span class="badge bg-warning text-dark">45%</span>
+                      </div>
+                      <div class="progress mb-1" style="height: 6px;">
+                        <div class="progress-bar bg-warning" style="width: 45%"
+                             role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <small class="text-muted">目前最佳：10.62s（林柏宏）</small>
+                        <small class="text-muted">大會紀錄：10.48s</small>
+                      </div>
+                      <small class="text-warning">差距：+0.14s</small>
+                    </div>
+
+                    <!-- 項目3：中機率 -->
+                    <div class="record-alert-item mb-3" data-event="long-jump">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>跳遠</strong>
+                        <span class="badge bg-warning text-dark">38%</span>
+                      </div>
+                      <div class="progress mb-1" style="height: 6px;">
+                        <div class="progress-bar bg-warning" style="width: 38%"
+                             role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <small class="text-muted">目前最佳：7.45m（林柏宏）</small>
+                        <small class="text-muted">大會紀錄：7.62m</small>
+                      </div>
+                      <small class="text-muted">差距：-0.17m</small>
+                    </div>
+
+                    <!-- 項目4：低機率 -->
+                    <div class="record-alert-item mb-3" data-event="high-jump">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>跳高</strong>
+                        <span class="badge bg-secondary">22%</span>
+                      </div>
+                      <div class="progress mb-1" style="height: 6px;">
+                        <div class="progress-bar bg-secondary" style="width: 22%"
+                             role="progressbar" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <small class="text-muted">目前最佳：1.98m（張家豪）</small>
+                        <small class="text-muted">大會紀錄：2.05m</small>
+                      </div>
+                      <small class="text-muted">差距：-0.07m</small>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 第二行：甜甜圈圖 + 長條圖 -->
+            <div class="row g-3 mb-3">
+
+              <!-- 左欄：分項得分占比（甜甜圈圖） -->
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-pie me-2 text-info"></i>分項得分占比
+                    </h5>
+                  </div>
+                  <div class="card-body d-flex justify-content-center align-items-center">
+                    <canvas id="doughnutChart" aria-label="分項得分占比圖表"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右欄：各縣市參賽人數分布（長條圖） -->
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-bar me-2 text-primary"></i>各縣市參賽人數分布
+                    </h5>
+                  </div>
+                  <div class="card-body d-flex justify-content-center align-items-center">
+                    <canvas id="barChart" aria-label="各縣市參賽人數分布圖表"></canvas>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 第三行：逐項積分累積趨勢（折線圖 / 面積圖） -->
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-line me-2 text-success"></i>逐項積分累積趨勢
+                    </h5>
+                    <small class="text-muted">前 5 名選手</small>
+                  </div>
+                  <div class="card-body">
+                    <canvas id="lineChart" aria-label="逐項積分累積趨勢圖表"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ======================================== -->
+          <!-- Tab 2: 選手分析                           -->
+          <!-- ======================================== -->
+          <div class="tab-pane fade" id="athlete-tab" role="tabpanel">
+
+            <!-- 第一行：篩選工具列 -->
+            <div class="row mb-3">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                      <!-- 性別篩選 -->
+                      <div class="col-auto">
+                        <label for="filter-gender" class="form-label mb-1">性別</label>
+                        <select class="form-select form-select-sm" id="filter-gender">
+                          <option value="all" selected>全部</option>
+                          <option value="M">男子</option>
+                          <option value="F">女子</option>
+                        </select>
+                      </div>
+                      <!-- 類別篩選 -->
+                      <div class="col-auto">
+                        <label for="filter-category" class="form-label mb-1">類別</label>
+                        <select class="form-select form-select-sm" id="filter-category">
+                          <option value="all" selected>全部</option>
+                          <option value="十項全能">十項全能</option>
+                          <option value="七項全能">七項全能</option>
+                        </select>
+                      </div>
+                      <!-- 搜尋框 -->
+                      <div class="col-auto">
+                        <label for="search-athlete" class="form-label mb-1">搜尋選手</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text"><i class="fas fa-search"></i></span>
+                          <input type="text" class="form-control" id="search-athlete"
+                                 placeholder="輸入選手姓名..." aria-label="搜尋選手姓名">
+                        </div>
+                      </div>
+                      <!-- 排序 -->
+                      <div class="col-auto">
+                        <label for="sort-athlete" class="form-label mb-1">排序</label>
+                        <select class="form-select form-select-sm" id="sort-athlete">
+                          <option value="score" selected>依積分</option>
+                          <option value="name">依姓名</option>
+                          <option value="region">依單位</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 第二行：選手列表 + 選手詳情 -->
+            <div class="row g-3">
+
+              <!-- 左欄：選手列表 -->
+              <div class="col-lg-5">
+                <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                      <i class="fas fa-list-ol me-2"></i>選手列表
+                    </h5>
+                    <span class="badge bg-primary" id="athlete-count-badge">共 — 人</span>
+                  </div>
+                  <div class="card-body p-2" id="athlete-list" style="max-height: 680px; overflow-y: auto;">
+
+                    <!-- 選手卡片範例（由 JS 動態產生） -->
+                    <div class="athlete-card card mb-2 active" data-athlete-id="A001" role="button" tabindex="0">
+                      <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div class="d-flex align-items-center">
+                            <span class="badge bg-warning text-dark me-2 rank-badge">1</span>
+                            <div>
+                              <strong>林柏宏</strong>
+                              <small class="text-muted d-block">臺北市 · 十項全能</small>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="fw-bold">3,217</span>
+                            <small class="text-muted d-block">
+                              <i class="fas fa-minus text-secondary"></i> —
+                            </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="athlete-card card mb-2" data-athlete-id="A002" role="button" tabindex="0">
+                      <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div class="d-flex align-items-center">
+                            <span class="badge bg-secondary me-2 rank-badge">2</span>
+                            <div>
+                              <strong>陳冠宇</strong>
+                              <small class="text-muted d-block">新北市 · 十項全能</small>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="fw-bold">3,105</span>
+                            <small class="text-muted d-block">
+                              <i class="fas fa-arrow-up text-success"></i> +1
+                            </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="athlete-card card mb-2" data-athlete-id="A003" role="button" tabindex="0">
+                      <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div class="d-flex align-items-center">
+                            <span class="badge bg-secondary me-2 rank-badge">3</span>
+                            <div>
+                              <strong>張家豪</strong>
+                              <small class="text-muted d-block">桃園市 · 十項全能</small>
+                            </div>
+                          </div>
+                          <div class="text-end">
+                            <span class="fw-bold">3,093</span>
+                            <small class="text-muted d-block">
+                              <i class="fas fa-arrow-up text-success"></i> +2
+                            </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 更多選手由 JS 動態填入 -->
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右欄：選手詳情面板 -->
+              <div class="col-lg-7">
+                <div class="card h-100" id="athlete-detail">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                      <i class="fas fa-id-card me-2"></i>選手詳情
+                    </h5>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" id="btn-add-compare"
+                              title="加入比較" disabled>
+                        <i class="fas fa-balance-scale me-1"></i>加入比較
+                      </button>
+                      <button class="btn btn-outline-info" id="btn-open-compare"
+                              data-bs-toggle="modal" data-bs-target="#compare-panel"
+                              title="查看對比" disabled>
+                        <i class="fas fa-chart-radar me-1"></i>查看對比 (<span id="compare-count">0</span>)
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body">
+
+                    <!-- 上部：選手基本資訊 -->
+                    <div class="row mb-4" id="athlete-info">
+                      <div class="col-auto">
+                        <div class="athlete-avatar rounded-circle bg-light d-flex align-items-center justify-content-center"
+                             style="width: 80px; height: 80px;" id="athlete-avatar">
+                          <i class="fas fa-user fa-2x text-muted"></i>
+                        </div>
+                      </div>
+                      <div class="col">
+                        <h4 class="mb-1" id="detail-name">請選擇一位選手</h4>
+                        <p class="text-muted mb-1">
+                          <span id="detail-region">—</span> ·
+                          <span id="detail-category">—</span>
+                        </p>
+                        <p class="mb-0">
+                          <small class="text-muted">個人最佳：</small>
+                          <span class="badge bg-info" id="detail-personal-best">—</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- 中部：雷達圖 -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <h6 class="text-muted mb-2">
+                          <i class="fas fa-spider me-1"></i>競技力分析
+                        </h6>
+                        <div class="chart-container" style="max-height: 300px;">
+                          <canvas id="radarChart" aria-label="選手競技力雷達圖"></canvas>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 下部：歷年成績折線圖 -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <h6 class="text-muted mb-2">
+                          <i class="fas fa-chart-line me-1"></i>歷年成績趨勢
+                        </h6>
+                        <div class="chart-container" style="max-height: 250px;">
+                          <canvas id="historyChart" aria-label="歷年成績趨勢圖表"></canvas>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 底部：各項目成績表格 -->
+                    <div class="row">
+                      <div class="col-12">
+                        <h6 class="text-muted mb-2">
+                          <i class="fas fa-table me-1"></i>本屆各項成績
+                        </h6>
+                        <div class="table-responsive">
+                          <table class="table table-sm table-hover mb-0" id="athlete-scores-table">
+                            <thead class="table-light">
+                              <tr>
+                                <th scope="col">項目</th>
+                                <th scope="col" class="text-center">成績</th>
+                                <th scope="col" class="text-center">積分</th>
+                                <th scope="col" class="text-center">項目排名</th>
+                              </tr>
+                            </thead>
+                            <tbody id="athlete-scores-body">
+                              <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                  <i class="fas fa-hand-pointer me-2"></i>請從左側選擇選手查看詳情
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 選手對比 Modal -->
+            <div class="modal fade" id="compare-panel" tabindex="-1"
+                 aria-labelledby="compare-panel-title" aria-hidden="true">
+              <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="compare-panel-title">
+                      <i class="fas fa-balance-scale me-2"></i>選手對比（最多 3 位）
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                  </div>
+                  <div class="modal-body">
+
+                    <!-- 已選選手標籤 -->
+                    <div class="mb-3" id="compare-athletes-tags">
+                      <span class="text-muted">尚未選擇選手</span>
+                    </div>
+
+                    <!-- 並排雷達圖 -->
+                    <div class="row mb-4">
+                      <div class="col-12">
+                        <div class="chart-container" style="max-height: 400px;">
+                          <canvas id="compareRadarChart" aria-label="選手對比雷達圖"></canvas>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 各維度數值對照表 -->
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-hover mb-0" id="compare-table">
+                        <thead class="table-dark">
+                          <tr>
+                            <th scope="col">維度</th>
+                            <th scope="col" class="text-center" id="compare-col-1">選手 1</th>
+                            <th scope="col" class="text-center" id="compare-col-2">選手 2</th>
+                            <th scope="col" class="text-center" id="compare-col-3">選手 3</th>
+                          </tr>
+                        </thead>
+                        <tbody id="compare-table-body">
+                          <tr><td>速度</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                          <tr><td>爆發力</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                          <tr><td>耐力</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                          <tr><td>技術</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                          <tr><td>穩定度</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                          <tr><td>成長性</td><td class="text-center">—</td><td class="text-center">—</td><td class="text-center">—</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-compare">
+                      <i class="fas fa-trash-alt me-1"></i>清除全部
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ======================================== -->
+          <!-- Tab 3: 賽程表                             -->
+          <!-- ======================================== -->
+          <div class="tab-pane fade" id="schedule-tab" role="tabpanel">
+
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h5 class="mb-0">
+                      <i class="fas fa-calendar-day me-2"></i>賽程表
+                    </h5>
+                  </div>
+                  <div class="card-body" id="schedule-timeline">
+
+                    <!-- 第一天 -->
+                    <h5 class="mb-3">
+                      <i class="fas fa-sun me-2 text-warning"></i>第一天 — 2026/03/15（六）
+                    </h5>
+                    <div class="timeline mb-5">
+
+                      <div class="timeline-item" data-status="completed">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-success mb-1">已完成</span>
+                              <h6 class="mb-0">100 公尺</h6>
+                              <small class="text-muted">09:00 – 09:45</small>
+                            </div>
+                            <div class="text-end">
+                              <small class="text-muted">冠軍</small>
+                              <div><strong>林柏宏</strong> <span class="text-success">10.62s</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="completed">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-success mb-1">已完成</span>
+                              <h6 class="mb-0">跳遠</h6>
+                              <small class="text-muted">10:00 – 11:30</small>
+                            </div>
+                            <div class="text-end">
+                              <small class="text-muted">冠軍</small>
+                              <div><strong>林柏宏</strong> <span class="text-success">7.45m</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="completed">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-success mb-1">已完成</span>
+                              <h6 class="mb-0">鉛球</h6>
+                              <small class="text-muted">12:00 – 13:00</small>
+                            </div>
+                            <div class="text-end">
+                              <small class="text-muted">冠軍</small>
+                              <div><strong>王志偉</strong> <span class="text-success">15.80m</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="in-progress">
+                        <div class="timeline-marker bg-warning"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-warning text-dark mb-1">
+                                <i class="fas fa-circle fa-beat-fade me-1"></i>進行中
+                              </span>
+                              <h6 class="mb-0">跳高</h6>
+                              <small class="text-muted">14:00 – </small>
+                            </div>
+                            <div class="text-end">
+                              <small class="text-muted">暫時領先</small>
+                              <div><strong>張家豪</strong> <span class="text-warning">1.98m</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">400 公尺</h6>
+                              <small class="text-muted">15:30 – 16:15（預定）</small>
+                            </div>
+                            <div class="text-end">
+                              <small class="text-muted">—</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <!-- 第二天 -->
+                    <h5 class="mb-3">
+                      <i class="fas fa-sun me-2 text-warning"></i>第二天 — 2026/03/16（日）
+                    </h5>
+                    <div class="timeline">
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">110 公尺跨欄</h6>
+                              <small class="text-muted">09:00 – 09:45（預定）</small>
+                            </div>
+                            <div class="text-end"><small class="text-muted">—</small></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">鐵餅</h6>
+                              <small class="text-muted">10:00 – 11:30（預定）</small>
+                            </div>
+                            <div class="text-end"><small class="text-muted">—</small></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">撐竿跳</h6>
+                              <small class="text-muted">12:00 – 14:00（預定）</small>
+                            </div>
+                            <div class="text-end"><small class="text-muted">—</small></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">標槍</h6>
+                              <small class="text-muted">14:30 – 16:00（預定）</small>
+                            </div>
+                            <div class="text-end"><small class="text-muted">—</small></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="timeline-item" data-status="upcoming">
+                        <div class="timeline-marker bg-secondary"></div>
+                        <div class="timeline-content">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <span class="badge bg-secondary mb-1">即將開始</span>
+                              <h6 class="mb-0">1500 公尺</h6>
+                              <small class="text-muted">16:30 – 17:15（預定）</small>
+                            </div>
+                            <div class="text-end"><small class="text-muted">—</small></div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div><!-- /.tab-content -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== -->
+  <!-- 5. 趣味統計浮動列               -->
+  <!-- ============================== -->
+  <footer>
+    <div id="fun-facts-bar" class="fun-facts-bar" aria-live="polite">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center">
+          <span class="me-3">
+            <i class="fas fa-lightbulb text-warning me-1"></i>
+            <strong>趣味統計</strong>
+          </span>
+          <div class="fun-facts-content" id="fun-facts-content">
+            <span class="fun-fact-item" data-index="0">📊 本屆平均積分比上屆提升 3.2%</span>
+            <span class="fun-fact-item" data-index="1">🏃 最快的 100 公尺只比眨眼慢 9 秒</span>
+            <span class="fun-fact-item" data-index="2">💪 鉛球最遠投擲距離相當於 3 台轎車長度</span>
+            <span class="fun-fact-item" data-index="3">🦘 跳高最佳成績超過一般成人身高</span>
+            <span class="fun-fact-item" data-index="4">🎯 全能選手需要在兩天內完成 10 項比賽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================== -->
+  <!-- 6. 回到頂部按鈕                 -->
+  <!-- ============================== -->
+  <button id="btn-back-to-top" class="btn btn-primary btn-back-to-top"
+          title="回到頂部" aria-label="回到頂部" style="display: none;">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ============================== -->
+  <!-- CDN Libraries                   -->
+  <!-- ============================== -->
+  <!-- jQuery 3.7 -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js 4.x -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- 自有 JS -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

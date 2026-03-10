@@ -1,0 +1,13 @@
+# IDE
+.vscode/
+.idea/
+
+# Playwright MCP
+.playwright-mcp/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node
+node_modules/
